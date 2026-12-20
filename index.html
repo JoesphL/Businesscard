@@ -1,1 +1,384 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#063c77">
+
+<title>Joseph Lupton | Ferrellgas Business Card</title>
+
+<style>
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #eaf2fa;
+  color: #071e43;
+  padding: 20px;
+}
+
+.wrap {
+  width: min(100%, 560px);
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 8px;
+}
+
+.hint {
+  margin: 0 0 20px;
+  color: #37516f;
+  font-size: .94rem;
+}
+
+/* FLIP CARD CONTAINER */
+
+.scene {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.75;
+  perspective: 1200px;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 13px;
+}
+
+.card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .65s ease;
+}
+
+.scene[aria-pressed="true"] .card {
+  transform: rotateY(180deg);
+}
+
+.face {
+  display: block;
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px #071e4330;
+  background: white;
+}
+
+.face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: #063c77;
+}
+
+.fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  color: white;
+  background: linear-gradient(135deg,#075c9b,#03295d);
+  font-weight: bold;
+}
+
+.front .fallback {
+  color: #082b59;
+  background: white;
+}
+
+/* CONTACT BUTTONS */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.actions a,
+.actions button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: #075795;
+  color: white;
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions a:hover,
+.actions button:hover {
+  background: #043a6b;
+}
+
+.actions :focus-visible,
+.scene:focus-visible {
+  outline: 3px solid #e5a900;
+  outline-offset: 4px;
+}
+
+.details {
+  font-size: .88rem;
+  line-height: 1.5;
+  color: #36526f;
+  margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<h1>Joseph Lupton</h1>
+
+<p class="hint">
+  Tap the card to flip it over
+</p>
+
+<!-- FLIP BUSINESS CARD -->
+
+<button
+  class="scene"
+  id="flip"
+  type="button"
+  aria-label="Flip business card to back"
+  aria-pressed="false"
+>
+
+<span class="card">
+
+  <!-- FRONT OF BUSINESS CARD -->
+
+  <span class="face front">
+
+    <img
+      src="Joseph_Lupton_Card_Front.png"
+      alt="Front of Joseph Lupton's Ferrellgas business card"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+    >
+
+    <span class="fallback">
+      Front image missing:
+      Joseph_Lupton_Card_Front.png
+    </span>
+
+  </span>
+
+  <!-- BACK OF BUSINESS CARD -->
+
+  <span class="face back">
+
+    <img
+      src="Joseph_Lupton_Card_Back.png"
+      alt="Back of business card with QR code"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+    >
+
+    <span class="fallback">
+      Back image missing:
+      Joseph_Lupton_Card_Back.png
+    </span>
+
+  </span>
+
+</span>
+
+</button>
+
+<!-- CONTACT BUTTONS -->
+
+<div class="actions">
+
+<a href="tel:+16019374732">
+  Call Joseph
+</a>
+
+<a href="mailto:josephlupton@ferrellgas.com">
+  Email Joseph
+</a>
+
+<button id="save" type="button">
+  Save Contact
+</button>
+
+<button id="share" type="button">
+  Share Card
+</button>
+
+</div>
+
+<!-- BUSINESS INFORMATION -->
+
+<p class="details">
+  Bulk Delivery Driver | Ferrellgas
+  <br>
+  Phone: (601) 937-4732
+  <br>
+  Monday–Friday, 7:00 AM–4:00 PM
+</p>
+
+<p
+  class="details"
+  id="status"
+  role="status"
+  aria-live="polite"
+></p>
+
+</main>
+
+<script>
+
+(function () {
+
+const flip = document.getElementById('flip');
+const save = document.getElementById('save');
+const share = document.getElementById('share');
+const status = document.getElementById('status');
+
+/* FLIP CARD */
+
+flip.addEventListener('click', () => {
+
+  const back =
+    flip.getAttribute('aria-pressed') !== 'true';
+
+  flip.setAttribute(
+    'aria-pressed',
+    String(back)
+  );
+
+  flip.setAttribute(
+    'aria-label',
+    back
+      ? 'Flip business card to front'
+      : 'Flip business card to back'
+  );
+
+});
+
+/* SAVE CONTACT */
+
+save.addEventListener('click', () => {
+
+  const v = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Lupton;Joseph;;;',
+    'FN:Joseph Lupton',
+    'ORG:Ferrellgas',
+    'TITLE:Bulk Delivery Driver',
+
+    /* CORRECTED PHONE NUMBER */
+    'TEL;TYPE=WORK,VOICE:+16019374732',
+
+    'EMAIL;TYPE=WORK:josephlupton@ferrellgas.com',
+    'NOTE:Business hours: Monday-Friday 7:00 AM-4:00 PM',
+    'END:VCARD'
+  ].join('\r\n');
+
+  const url = URL.createObjectURL(
+    new Blob([v], {
+      type: 'text/vcard;charset=utf-8'
+    })
+  );
+
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download = 'Joseph_Lupton.vcf';
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  status.textContent = 'Contact file downloaded.';
+
+});
+
+/* SHARE CARD */
+
+share.addEventListener('click', async () => {
+
+  if (location.protocol === 'file:') {
+    status.textContent =
+      'Publish this card online before sharing its link.';
+    return;
+  }
+
+  try {
+
+    if (navigator.share) {
+
+      await navigator.share({
+        title: 'Joseph Lupton | Ferrellgas',
+        url: location.href
+      });
+
+      return;
+    }
+
+    if (navigator.clipboard) {
+
+      await navigator.clipboard.writeText(
+        location.href
+      );
+
+      status.textContent = 'Card link copied.';
+      return;
+    }
+
+  } catch (e) {
+
+    if (e.name === 'AbortError') return;
+
+  }
+
+  status.textContent =
+    'Copy the page address to share your card.';
+
+});
+
+})();
+
+</script>
+
+</body>
+</html>
