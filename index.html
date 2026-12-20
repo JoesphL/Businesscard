@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +9,7 @@
 <title>Joseph Lupton | Ferrellgas Business Card</title>
 
 <style>
+
 :root {
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -42,7 +44,8 @@ h1 {
   font-size: .94rem;
 }
 
-/* FIXED CARD CONTAINER */
+/* FLIP CARD CONTAINER */
+
 .scene {
   display: block;
   width: 100%;
@@ -55,7 +58,6 @@ h1 {
   border-radius: 13px;
 }
 
-/* IMPORTANT FIX: display:block */
 .card {
   display: block;
   position: relative;
@@ -110,6 +112,7 @@ h1 {
 }
 
 /* CONTACT BUTTONS */
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -154,6 +157,7 @@ h1 {
     transition: none;
   }
 }
+
 </style>
 </head>
 
@@ -168,6 +172,7 @@ h1 {
 </p>
 
 <!-- FLIP BUSINESS CARD -->
+
 <button
   class="scene"
   id="flip"
@@ -178,7 +183,8 @@ h1 {
 
 <span class="card">
 
-  <!-- FRONT -->
+  <!-- FRONT OF BUSINESS CARD -->
+
   <span class="face front">
 
     <img
@@ -194,7 +200,8 @@ h1 {
 
   </span>
 
-  <!-- BACK -->
+  <!-- BACK OF BUSINESS CARD -->
+
   <span class="face back">
 
     <img
@@ -211,12 +218,14 @@ h1 {
   </span>
 
 </span>
+
 </button>
 
 <!-- CONTACT BUTTONS -->
+
 <div class="actions">
 
-<a href="tel:+16109374732">
+<a href="tel:+16019374732">
   Call Joseph
 </a>
 
@@ -235,8 +244,11 @@ h1 {
 </div>
 
 <!-- BUSINESS INFORMATION -->
+
 <p class="details">
   Bulk Delivery Driver | Ferrellgas
+  <br>
+  Phone: (601) 937-4732
   <br>
   Monday–Friday, 7:00 AM–4:00 PM
 </p>
@@ -251,6 +263,7 @@ h1 {
 </main>
 
 <script>
+
 (function () {
 
 const flip = document.getElementById('flip');
@@ -259,6 +272,7 @@ const share = document.getElementById('share');
 const status = document.getElementById('status');
 
 /* FLIP CARD */
+
 flip.addEventListener('click', () => {
 
   const back =
@@ -279,6 +293,7 @@ flip.addEventListener('click', () => {
 });
 
 /* SAVE CONTACT */
+
 save.addEventListener('click', () => {
 
   const v = [
@@ -288,7 +303,10 @@ save.addEventListener('click', () => {
     'FN:Joseph Lupton',
     'ORG:Ferrellgas',
     'TITLE:Bulk Delivery Driver',
-    'TEL;TYPE=WORK,VOICE:+16109374732',
+
+    /* CORRECTED PHONE NUMBER */
+    'TEL;TYPE=WORK,VOICE:+16019374732',
+
     'EMAIL;TYPE=WORK:josephlupton@ferrellgas.com',
     'NOTE:Business hours: Monday-Friday 7:00 AM-4:00 PM',
     'END:VCARD'
@@ -316,6 +334,7 @@ save.addEventListener('click', () => {
 });
 
 /* SHARE CARD */
+
 share.addEventListener('click', async () => {
 
   if (location.protocol === 'file:') {
@@ -358,6 +377,7 @@ share.addEventListener('click', async () => {
 });
 
 })();
+
 </script>
 
 </body>
